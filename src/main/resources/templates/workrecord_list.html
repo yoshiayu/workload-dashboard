@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja" th:replace="~{layout :: layout(~{::content})}">
+
+<body>
+	<div th:fragment="content">
+		<h2>工数一覧</h2>
+
+		<div class="toolbar">
+			<a th:href="@{/workrecords/new}" class="btn">工数登録</a>
+			<a th:href="@{/dashboard}" class="btn-secondary">ダッシュボードへ</a>
+		</div>
+
+		<table>
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>日付</th>
+					<th>担当者</th>
+					<th>プロジェクト</th>
+					<th>工数(h)</th>
+					<th>課金対象</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="r : ${records}">
+					<td th:text="${r.id}">1</td>
+					<td th:text="${r.workDate}">2025-11-01</td>
+					<td th:text="${r.consultant.name}">山田 太郎</td>
+					<td th:text="${r.projectName}">A社 基幹システム刷新</td>
+					<td th:text="${r.hours}">4.0</td>
+					<td th:text="${r.billable} ? '○' : '×'">○</td>
+				</tr>
+				<tr th:if="${#lists.isEmpty(records)}">
+					<td colspan="6">工数が登録されていません。</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+
+</html>

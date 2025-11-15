@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja" th:fragment="layout(content)">
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${pageTitle} ?: 'Workload Dashboard'">Workload Dashboard</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+	<header class="header">
+		<h1>工数集計ダッシュボード</h1>
+		<nav>
+			<a th:href="@{/dashboard}">ダッシュボード</a> |
+			<a th:href="@{/workrecords}">工数一覧</a> |
+			<a th:href="@{/workrecords/new}">工数登録</a>
+		</nav>
+	</header>
+
+	<main class="content">
+		<div th:insert="${content}"></div>
+	</main>
+
+	<footer class="footer">
+		<small>&copy; Workload Dashboard Sample</small>
+	</footer>
+</body>
+
+</html>
